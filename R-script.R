@@ -74,7 +74,7 @@ survival.model <- coxph(Survival.object ~ Hospital + GENDER + Enrollment_year_Bi
                           Baseline_FIB_score_binned + Baseline_AST + Baseline_ALT,
                         data = data.cleaned)
 summary(survival.model)
-
+confint(survival.model)
 drop1(survival.model, test = "Chisq")
 model.step1 <- update(survival.model, . ~ . - Zoba_Recoded)
 summary(model.step1)
