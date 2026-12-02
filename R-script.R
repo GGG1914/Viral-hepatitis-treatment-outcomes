@@ -159,5 +159,3 @@ plot(survfit(Survival.object ~ Baseline_FIB_score_binned, data = data.cleaned),
      main = "Retention in care by baseline FIB-4")
 legend("bottomleft", legend = c("Cirrhosis likely", "Less likely", "Indeterminate"),
        col = c("blue", "red", "darkgreen"), lwd = 2, bty = "n")
-
-new line
