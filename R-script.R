@@ -18,6 +18,7 @@ str(data.cleaned)
 View(data.cleaned)
 
 
+
 data.cleaned$Hospital <- as.factor(data.cleaned$Hospital)
 
 data.cleaned$GENDER <- as.factor(data.cleaned$GENDER)
@@ -44,9 +45,12 @@ data.cleaned$Age_at_enrollment <- as.numeric(data.cleaned$Age_at_enrollment)
 
 data.cleaned$HCV_baseline_viral_load   <- as.numeric(data.cleaned$HCV_baseline_viral_load)
 
+data.cleaned$HCV_VL <- data.cleaned$HCV_baseline_viral_load / 1000000
+
 data.cleaned$Baseline_AST <- as.numeric(data.cleaned$Baseline_AST)
 
 data.cleaned$Baseline_ALT  <- as.numeric(data.cleaned$Baseline_ALT)
+
 
 
 Survival.object <- Surv(data.cleaned$Duration_of_folowup_Days, data.cleaned$LTFU)
@@ -100,9 +104,9 @@ summary(model.HBsAg_Binned)
 model.HIV_status <- coxph(Survival.object ~ HIV_status, data = data.cleaned)
 summary(model.HIV_status)
 
-model.HCV_baseline_viral_load <- coxph(Survival.object ~ HCV_baseline_viral_load, 
+model.HCV_VL <- coxph(Survival.object ~ HCV_VL, 
                                        data = data.cleaned)
-summary(model.HCV_baseline_viral_load)
+summary(model.HCV_VL)
 
 model.DAAT_Regimen_2_cats <- coxph(Survival.object ~ DAAT_Regimen_2_cats, 
                                    data = data.cleaned)
@@ -121,7 +125,7 @@ summary(model.Baseline_ALT)
 
 survival.model <- coxph(Survival.object ~ Hospital + GENDER + Enrollment_year_Binned +
                           Age_at_enrollment + Zoba_Recoded + HBsAg_Binned +
-                          HIV_status + HCV_baseline_viral_load + DAAT_Regimen_2_cats +
+                          HIV_status + HCV_VL + DAAT_Regimen_2_cats +
                           Baseline_FIB_score_binned + Baseline_AST + Baseline_ALT,
                         data = data.cleaned)
 summary(survival.model)
@@ -134,10 +138,26 @@ survival.model.2 <- update(survival.model.1, . ~ . - GENDER)
 
 drop1(survival.model.2, test = "Chisq")
 survival.model.3 <- update(survival.model.2, . ~ . - HBsAg_Binned)
-
+summary(survival.model.3)
 drop1(survival.model.3, test = "Chisq")
 Final.model <- survival.model.3
+
 summary(Final.model)
+
+Final.model.fit <- cox.zph(Final.model)
+
+Final.model.fit
+
+plot(Final.model.fit[1])
+plot(Final.model.fit[2])
+plot(Final.model.fit[3])
+plot(Final.model.fit[4])
+plot(Final.model.fit[5])
+plot(Final.model.fit[6])
+plot(Final.model.fit[7])
+plot(Final.model.fit[8])
+plot(Final.model.fit[9])
+plot(Final.model.fit)
 
 plot(survfit(Survival.object ~ Hospital, data = data.cleaned),
      col = c("blue", "red"), lwd = 2,
