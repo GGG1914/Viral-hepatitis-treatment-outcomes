@@ -157,7 +157,6 @@ plot(Final.model.fit[6])
 plot(Final.model.fit[7])
 plot(Final.model.fit[8])
 plot(Final.model.fit[9])
-plot(Final.model.fit)
 
 plot(survfit(Survival.object ~ Hospital, data = data.cleaned),
      col = c("blue", "red"), lwd = 2,
